@@ -1,0 +1,31 @@
+{
+  "name": "himanshu/laravel-crud-generator",
+  "description": "Interactive CRUD generator for Laravel (model/controller/views/routes/js/etc.)",
+  "type": "library",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "Himanshu",
+      "email": "you@example.com"
+    }
+  ],
+  "require": {
+    "php": ">=8.1",
+    "illuminate/support": "^10.0 || ^11.0",
+    "illuminate/console": "^10.0 || ^11.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "himanshu\\CrudGenerator\\": "src/"
+    }
+  },
+  "extra": {
+    "laravel": {
+      "providers": [
+        "himanshu\\CrudGenerator\\CrudGeneratorServiceProvider"
+      ]
+    }
+  },
+  "minimum-stability": "stable",
+  "prefer-stable": true
+}

@@ -1,0 +1,14 @@
+@extends('layouts.app')
+
+@section('content')
+<div class="container">
+    <h1>Create {{ model }}</h1>
+
+    <form action="{{ route('{{ routeName }}.store') }}" method="POST" enctype="multipart/form-data" id="crud-form">
+        @csrf
+        @include('{{ routeName }}._form')
+    </form>
+</div>
+
+<script src="{{ asset('js/crud/{{ routeName }}.js') }}"></script>
+@endsection

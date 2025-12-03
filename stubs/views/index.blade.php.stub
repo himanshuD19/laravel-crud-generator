@@ -1,0 +1,45 @@
+@extends('layouts.app')
+
+@section('content')
+<div class="container">
+    <h1>{{ {{ model }}::class }}</h1>
+
+    @if(session('success'))
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                Swal.fire('Success', '{{ session('success') }}', 'success');
+            });
+        </script>
+    @endif
+
+    <div class="mb-3 text-end">
+        <a href="{{ route('{{ routeName }}.create') }}" class="btn btn-primary">Create {{ $model }}</a>
+    </div>
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                {{ fieldsForTable }}
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach(${{ collectionVariable }} as ${{ modelVariable }})
+                <tr>
+                    @foreach(${{ modelVariable }}->getAttributes() as $key => $value)
+                        <td>{{ $value }}</td>
+                    @endforeach
+                    <td>
+                        <a href="{{ route('{{ routeName }}.edit', ${{ modelVariable }}) }}" class="btn btn-sm btn-warning">Edit</a>
+                        <button class="btn btn-sm btn-danger btn-delete" data-url="{{ route('{{ routeName }}.destroy', ${{ modelVariable }}) }}">Delete</button>
+                    </td>
+                </tr>
+            @endforeach
+        </tbody>
+    </table>
+
+    {{ ${{ collectionVariable }}->links() }}
+</div>
+
+<script src="{{ asset('js/crud/{{ routeName }}.js') }}"></script>
+@endsection

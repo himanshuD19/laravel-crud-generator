@@ -1,0 +1,31 @@
+<?php
+
+namespace {{ namespace }};
+
+use {{ modelNamespace }};
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+
+class {{ model }}Service
+{
+    public function paginate(int $perPage = 15): LengthAwarePaginator
+    {
+        return {{ model }}::paginate($perPage);
+    }
+
+    public function store(array $data): {{ model }}
+    {
+        return {{ model }}::create($data);
+    }
+
+    public function update({{ model }} ${{ modelVariable }}, array $data): {{ model }}
+    {
+        ${{ modelVariable }}->update($data);
+
+        return ${{ modelVariable }};
+    }
+
+    public function delete({{ model }} ${{ modelVariable }}): void
+    {
+        ${{ modelVariable }}->delete();
+    }
+}

@@ -1,0 +1,51 @@
+$(document).ready(function () {
+    // Simple jQuery validation example
+    $('#crud-form').on('submit', function (e) {
+        let valid = true;
+
+        $(this).find('input[required], textarea[required]').each(function () {
+            if (!$(this).val()) {
+                valid = false;
+                $(this).addClass('is-invalid');
+            } else {
+                $(this).removeClass('is-invalid');
+            }
+        });
+
+        if (!valid) {
+            e.preventDefault();
+            Swal.fire('Validation Error', 'Please fill all required fields.', 'error');
+        }
+    });
+
+    // Delete with SweetAlert + AJAX
+    $('.btn-delete').on('click', function () {
+        const url = $(this).data('url');
+
+        Swal.fire({
+            title: 'Are you sure?',
+            text: 'This record will be deleted!',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonText: 'Yes, delete it!'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                $.ajax({
+                    url: url,
+                    type: 'POST',
+                    data: {
+                        _method: 'DELETE',
+                        _token: $('meta[name="csrf-token"]').attr('content')
+                    },
+                    success: function (response) {
+                        Swal.fire('Deleted!', response.message || 'Deleted successfully', 'success')
+                            .then(() => location.reload());
+                    },
+                    error: function () {
+                        Swal.fire('Error', 'Unable to delete.', 'error');
+                    }
+                });
+            }
+        });
+    });
+});

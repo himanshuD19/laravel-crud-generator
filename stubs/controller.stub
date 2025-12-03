@@ -1,0 +1,78 @@
+<?php
+
+namespace {{ namespace }};
+
+use {{ serviceNamespace }};
+use {{ requestNamespace }};
+use App\Models\{{ model }};
+use Illuminate\Http\Request;
+
+class {{ model }}Controller extends Controller
+{
+    public function __construct(protected {{ model }}Service $service)
+    {
+    }
+
+    public function index()
+    {
+        ${{ collectionVariable }} = $this->service->paginate();
+
+        return view('{{ viewPath }}.index', compact('{{ collectionVariable }}'));
+    }
+
+    public function create()
+    {
+        ${{ modelVariable }} = new {{ model }};
+
+        return view('{{ viewPath }}.create', compact('{{ modelVariable }}'));
+    }
+
+    public function store({{ model }}Request $request)
+    {
+        $data = $request->validated();
+
+        foreach ({{ imageFields }} as $field) {
+            if ($request->hasFile($field)) {
+                $data[$field] = $request->file($field)->store('uploads/{{ table }}', 'public');
+            }
+        }
+
+        $this->service->store($data);
+
+        return redirect()->route('{{ routeName }}.index')
+            ->with('success', '{{ model }} created successfully.');
+    }
+
+    public function edit({{ model }} ${{ modelVariable }})
+    {
+        return view('{{ viewPath }}.edit', compact('{{ modelVariable }}'));
+    }
+
+    public function update({{ model }}Request $request, {{ model }} ${{ modelVariable }})
+    {
+        $data = $request->validated();
+
+        foreach ({{ imageFields }} as $field) {
+            if ($request->hasFile($field)) {
+                $data[$field] = $request->file($field)->store('uploads/{{ table }}', 'public');
+            }
+        }
+
+        $this->service->update(${{ modelVariable }}, $data);
+
+        return redirect()->route('{{ routeName }}.index')
+            ->with('success', '{{ model }} updated successfully.');
+    }
+
+    public function destroy({{ model }} ${{ modelVariable }})
+    {
+        $this->service->delete(${{ modelVariable }});
+
+        if (request()->wantsJson()) {
+            return response()->json(['message' => '{{ model }} deleted successfully.']);
+        }
+
+        return redirect()->route('{{ routeName }}.index')
+            ->with('success', '{{ model }} deleted successfully.');
+    }
+}
